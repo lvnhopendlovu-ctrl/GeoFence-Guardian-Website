@@ -1,0 +1,139 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #173f35;
+  --leaf: #366947;
+  --paper: #fbf8ee;
+  --text: #40584d;
+  --line: #d6decf;
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+body, figure, h1, h2, h3, p, ol { margin: 0 }
+a { color: var(--ink); text-underline-offset: .28em; font-weight: 650 }
+a:hover { color: #54753b }
+:focus-visible { outline: 3px solid #ca7621; outline-offset: 5px }
+.skip { position: fixed; left: 10px; top: -10em; z-index: 2; background: white; padding: 10px }
+.skip:focus { top: 10px }
+.wrap { width: min(86%, 1180px); margin-inline: auto }
+header, .brand, nav, .actions, footer .wrap, .eyebrow { display: flex; align-items: center }
+header { min-height: 92px; justify-content: space-between; gap: 1em }
+.brand { font-size: 1.35rem; letter-spacing: -.045em; gap: .52em; font-weight: 750; white-space: nowrap }
+.brand img { border-radius: 28% }
+nav, footer .wrap { gap: clamp(18px, 3vw, 46px); font-size: .92rem }
+header a, footer a, .button { text-decoration: none }
+nav a { font-weight: 550 }
+nav a:hover, nav [aria-current], footer a:hover { text-decoration: underline }
+.support { border: 1px solid #98ad99; border-radius: 50px; padding: .48em 1.3em }
+.hero {
+  background: url("./images/fields.svg") center bottom / min(300%, 4800px) auto no-repeat,
+    linear-gradient(to top, #f8efce, var(--paper) 78%);
+}
+.hero .wrap { display: grid; grid-template-columns: 55% 45%; align-items: center; padding: 32px 0 22px }
+.lead { padding-bottom: clamp(100px, 13vw, 204px) }
+.eyebrow {
+  gap: .55em; margin-bottom: 1.45em; text-transform: uppercase; color: var(--leaf);
+  font-weight: 750; font-size: .75rem; letter-spacing: .15em;
+}
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.05em; line-height: 1.04; text-wrap: balance }
+h1 { font-size: clamp(3.2rem, 6vw, 5.05rem) }
+em { color: var(--leaf) }
+h2 { font-size: clamp(2.25rem, 4.2vw, 3.45rem) }
+h3 { font-size: 1.28rem; line-height: 1.25; letter-spacing: -.03em }
+p { color: var(--text); max-width: 60ch; margin: .65em 0 1.2em }
+.lead > p:not(.eyebrow) { max-width: 45ch; font-size: clamp(1.06rem, 1.4vw, 1.21rem); margin: 1.35em 0 1.8em }
+.actions { gap: 1.65rem; flex-wrap: wrap; font-size: .96rem }
+.button {
+  display: inline-flex; align-items: center; gap: 1em; background: var(--ink); color: #fff;
+  border-radius: 3em; padding: .86em 1.55em;
+}
+.button span { font-size: 1.35em; line-height: 1 }
+.button:hover { color: white; background: var(--leaf) }
+.tour { justify-self: center; width: clamp(254px, 22vw, 308px); position: relative }
+.phone {
+  border: 8px solid #12231e; background: #f7f6f2; border-radius: 35px; overflow: hidden;
+  box-shadow: 0 0 0 2px #68766a, 0 20px 42px -8px #09291d4d;
+}
+.phone img { width: 100%; height: auto; display: block }
+figcaption:not([hidden]) {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 20px auto 0; color: white; font-size: .91rem; font-weight: 550;
+  background: var(--ink); border-radius: 2em; max-width: 255px;
+}
+button {
+  cursor: pointer; font: inherit; color: inherit; background: transparent; border: 1px solid #ffffff6b;
+  font-size: 1.26rem; border-radius: 50%; width: 44px; height: 44px;
+}
+button:hover { background: #ffffff24 }
+.block { padding-block: clamp(64px, 7vw, 110px) }
+.columns, .split { display: grid; gap: 5%; grid-template-columns: repeat(3, 1fr) }
+.columns { margin-top: 52px }
+.columns svg { width: 46px; margin-bottom: 14px; stroke: var(--leaf); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; fill: none }
+.columns p, li:last-child p { margin-bottom: 0 }
+.split { grid-template-columns: 43% 48%; gap: 9% }
+#drive { background: #e6eddc }
+.split h2 + p { margin: 1.35em 0 }
+ol { list-style: none; padding: 0; counter-reset: step }
+li { padding-left: 60px; position: relative; counter-increment: step }
+li + li { margin-top: 30px }
+li::before {
+  content: counter(step); position: absolute; left: 0; top: -.2em; border-radius: 50%;
+  background: var(--ink); color: white; width: 40px; text-align: center; line-height: 40px; font-weight: 600;
+}
+details { border-top: 1px solid #b7c5b4 }
+details:last-child { border-bottom: 1px solid #b7c5b4 }
+summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 21px 0; font-weight: 650; gap: .8em }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font: 1.6em/1 Georgia }
+details[open] summary::after { content: "−" }
+details p { margin-top: 0 }
+footer { background: var(--ink) }
+footer .wrap { color: #ebf0e5; padding-block: 36px; flex-wrap: wrap }
+footer a, footer a:hover { color: white }
+footer .brand { margin-right: auto }
+.policy { max-width: 760px; padding-top: 48px; overflow-wrap: anywhere }
+.policy h1 { font-size: clamp(3rem, 6vw, 4.5rem) }
+.policy h2 { font-size: 2rem; margin-top: 1.5em; letter-spacing: -.03em }
+.policy li { padding-left: 50px }
+.policy li::before { width: 32px; line-height: 32px; top: 0 }
+.policy li + li { margin-top: 1em }
+.policy ol { margin: 1.35em 0 }
+@media (min-width: 811px) and (max-width: 1200px) {
+  .hero { background-size: 345% auto, auto; background-position: calc(50% + 6vw) bottom, center }
+}
+@media (max-width: 1060px) {
+  .wrap { width: 91% }
+  .lead { padding-bottom: 88px }
+  .lead > p:not(.eyebrow) { max-width: min(45ch, 90%) }
+  .actions { gap: 1em }
+  .split { grid-template-columns: 45% 49%; gap: 6% }
+}
+@media (max-width: 810px) {
+  header { flex-direction: column; padding: 20px 0 12px; gap: 15px }
+  nav { width: 100%; justify-content: center; gap: 5vw; font-size: .85rem }
+  .support { padding: 0; border: none }
+  .hero { background-size: auto 382px, auto; background-position: calc(50% - 164px) bottom, center }
+  .hero .wrap, .split, .columns { grid-template-columns: 1fr; gap: 40px }
+  .lead { padding: 0; text-align: center }
+  .lead > p:not(.eyebrow) { max-width: 45ch; margin: 1.1em auto 1.4em; font-size: 1.05rem }
+  .lead .eyebrow, .actions { justify-content: center }
+  .hero .wrap { padding: 34px 0 18px }
+  h1 { font-size: clamp(2.32rem, 10.7vw, 4.2rem) }
+  .wrap { max-width: 580px }
+  .tour { width: 244px }
+  .columns { margin-top: 36px }
+  .columns svg { width: 38px; margin-bottom: 6px }
+  footer .brand { width: 100% }
+  footer span { display: none }
+}
+@media (max-width: 480px) {
+  :root { font-size: 16px }
+  .wrap { width: 89% }
+  header.wrap { width: 97% }
+  nav { gap: 3vw; font-size: clamp(.73rem, 3.4vw, .88rem) }
+  .actions { font-size: .87rem; gap: .9em }
+  .button { padding: .85em 1.15em; gap: .55em }
+  .block { padding-block: 52px }
+  .eyebrow { letter-spacing: .11em }
+  li { padding-left: 50px }
+}

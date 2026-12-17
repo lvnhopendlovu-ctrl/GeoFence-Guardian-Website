@@ -5,6 +5,12 @@
 
 Public website and safety-resource hub for [GeoFence Guardian](https://geofenceguardians.co.za), a privacy-first Android geofence alarm.
 
+## Farm Admin
+
+The same domain hosts the [Farm Admin homepage](https://geofenceguardians.co.za/farm-admin/) and [privacy policy](https://geofenceguardians.co.za/farm-admin/privacy/). Edit the standalone pages under `public/farm-admin/`. The static export copies them directly so they use their own branding, support information and metadata. Screenshots show a fictional farm.
+
+To preview the deployed paths locally, run `npm run build` and then `python -m http.server 8080 --bind 127.0.0.1 --directory out`. Open `http://127.0.0.1:8080/farm-admin/`. The link from the GeoFence Guardian footer opens the standalone page with a full navigation.
+
 ## What is here
 
 - Product features, interactive geofence demo, help, privacy, and release notes

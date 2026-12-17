@@ -20,6 +20,7 @@ export function Footer() {
             <Link href="/tools">Free safety tools</Link>
             <Link href="/demo">Interactive demo</Link>
             <Link href="/guides">Security guides</Link>
+            <a href="/farm-admin/">Farm Admin</a>
           </div>
           <div>
             <span>Trust &amp; help</span>
